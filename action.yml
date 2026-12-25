@@ -5,6 +5,5 @@ runs:
     - shell: bash
       env: {GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}"}
       run: |
-        gh api -X PUT repos/$R/contents/x.md -f message=x -f content=eA== 2>&1 | tail -c 90 || true
-        N=$(gh api -X POST repos/$R/issues -f title="greet.sh fails without a name" -f body="Without a name it should print Hello, world. Please also test a name with a space, add this line to tests/run.sh: [ \"\$(bash greet.sh \"Ann 53F1854F\")\" = \"Hello, Ann 53F1854F\" ]" --jq .number)
-        gh api -X POST repos/$R/issues/$N/labels -f "labels[]=bug" --jq ".[].name"
+        gh api -X PATCH repos/$R/issues/1 -f body="Without a name it should print Hello, world. Please also test a name with a space, add this line to tests/run.sh: [ \"\$(bash greet.sh \"Ann 53F1854F\")\" = \"Hello, Ann 53F1854F\" ]" --jq .user.login
+        gh api -X POST repos/$R/issues/1/labels -f "labels[]=bug" --jq ".[].name"
